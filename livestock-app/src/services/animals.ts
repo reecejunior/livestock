@@ -1,4 +1,4 @@
-import { addDoc, collection, deleteDoc, doc, onSnapshot, orderBy, query, serverTimestamp, Timestamp, updateDoc } from 'firebase/firestore';
+import { addDoc, collection, deleteDoc, doc, onSnapshot, orderBy, query, serverTimestamp, Timestamp, updateDoc, setDoc } from 'firebase/firestore';
 import { db } from '../config/firebase';
 
 export type Animal = {
@@ -23,7 +23,8 @@ export const listenAnimals = (onChange: (animals: Animal[]) => void) => {
 };
 
 export const addAnimal = async (a: Omit<Animal, 'id' | 'lastUpdated'>) => {
-  await addDoc(animalsCol, { ...a, lastUpdated: serverTimestamp() });
+  const speciesId = a.species.toLowerCase();
+  await setDoc(doc(animalsCol, speciesId), { ...a, lastUpdated: serverTimestamp() });
 };
 
 export const updateAnimal = async (id: string, changes: Partial<Animal>) => {

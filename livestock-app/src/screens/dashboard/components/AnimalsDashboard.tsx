@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, TextInput, Button, FlatList, StyleSheet } from 'react-native';
 import { addAnimal, deleteAnimal, listenAnimals, updateAnimal } from '../../../services/animals';
+import * as Notifications from 'expo-notifications';
 
 type Props = {
   allowAdd?: boolean;
@@ -62,6 +63,9 @@ export default function AnimalsDashboard({ allowAdd, allowUpdate, allowDelete }:
                 <Button title="+1" onPress={() => updateAnimal(item.id, { count: item.count + 1 })} />
                 <Button title="-1" onPress={() => updateAnimal(item.id, { count: Math.max(0, item.count - 1) })} />
               </View>
+            )}
+            {item.count < 10 && (
+              <Text style={{ color: '#b00' }}>Low stock alert</Text>
             )}
             {canDelete && (
               <Button title="Delete" color="#cc0000" onPress={() => deleteAnimal(item.id)} />

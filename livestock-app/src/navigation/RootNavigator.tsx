@@ -9,6 +9,7 @@ import ManagerDashboard from '../screens/dashboard/ManagerDashboard';
 import WorkerDashboard from '../screens/dashboard/WorkerDashboard';
 import ViewerDashboard from '../screens/dashboard/ViewerDashboard';
 import ReportsScreen from '../screens/ReportsScreen';
+import TransactionsScreen from '../screens/TransactionsScreen';
 
 export type RootStackParamList = {
   Auth: undefined;
@@ -32,6 +33,7 @@ function AppTabs() {
         <Tab.Screen name="Viewer" component={ViewerDashboard} />
       )}
       <Tab.Screen name="Reports" component={ReportsScreen} />
+      <Tab.Screen name="Transactions" component={TransactionsScreen} />
     </Tab.Navigator>
   );
 }

@@ -1,6 +1,6 @@
 import { initializeApp, getApps, FirebaseApp } from 'firebase/app';
 import { getAuth, initializeAuth, Auth } from 'firebase/auth';
-import { getFirestore, Firestore } from 'firebase/firestore';
+import { getFirestore, Firestore, initializeFirestore, persistentMultipleTabManager } from 'firebase/firestore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 
@@ -46,7 +46,12 @@ if (Platform.OS === 'web') {
 	}
 }
 
-db = getFirestore(app);
+// Enable offline persistence for web; RN uses default persistence behind the scenes
+if (Platform.OS === 'web') {
+	db = initializeFirestore(app, { localCache: persistentMultipleTabManager() as any });
+} else {
+	db = getFirestore(app);
+}
 
 // Web-only Analytics initialization when measurementId is available
 if (Platform.OS === 'web' && (firebaseConfig as any).measurementId) {
