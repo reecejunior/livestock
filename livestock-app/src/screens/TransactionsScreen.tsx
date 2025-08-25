@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, TextInput, Button, FlatList, StyleSheet } from 'react-native';
 import { LivestockTransaction, TransactionType, listenTransactions, recordTransaction } from '../services/transactions';
+import * as Notifications from 'expo-notifications';
 
 export default function TransactionsScreen() {
   const [transactions, setTransactions] = useState<LivestockTransaction[]>([]);
@@ -26,6 +27,13 @@ export default function TransactionsScreen() {
         pricePerAnimal: Number(price),
         buyerOrSeller: party.trim(),
       });
+      const total = Number(quantity) * Number(price);
+      if (total >= 1000) {
+        await Notifications.scheduleNotificationAsync({
+          content: { title: 'Large transaction', body: `${type} ${quantity} ${species} for $${total}` },
+          trigger: null,
+        });
+      }
       setQuantity('0');
       setPrice('0');
       setParty('');
